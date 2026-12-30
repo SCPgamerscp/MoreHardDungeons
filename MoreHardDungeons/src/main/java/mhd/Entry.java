@@ -21,11 +21,12 @@ public class Entry {
   private static final Map<ServerPlayer, Zone> inside = new WeakHashMap<>();
   static String clientTrack = "";
   static final SimpleChannel CH =
-      NetworkRegistry.newSimpleChannel(Main.key("area"), () -> "3", "3"::equals, "3"::equals);
+      NetworkRegistry.newSimpleChannel(Main.key("area"), () -> "4", "4"::equals, "4"::equals);
 
   static void setup() {
     LightArts.setup();
     SyncDomainWandPacket.setup();
+    DomainClouds.setup();
     CH.messageBuilder(Change.class, 0, NetworkDirection.PLAY_TO_CLIENT)
         .encoder((msg, buf) -> buf.writeUtf(msg.id()))
         .decoder(buf -> new Change(buf.readUtf(64)))

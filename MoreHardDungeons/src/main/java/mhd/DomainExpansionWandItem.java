@@ -89,7 +89,7 @@ public final class DomainExpansionWandItem extends Item implements GeoItem {
       return InteractionResultHolder.fail(wand);
     if (level instanceof ServerLevel server) GeoItem.getOrAssignId(wand, server);
     user.startUsingItem(hand);
-    if (!level.isClientSide && (!user.isUsingItem() || !DomainAreaEffectCloud.start(user, hand))) {
+    if (!level.isClientSide && (!user.isUsingItem() || !DomainClouds.start(user, hand))) {
       user.stopUsingItem();
       return InteractionResultHolder.fail(wand);
     }
@@ -98,7 +98,7 @@ public final class DomainExpansionWandItem extends Item implements GeoItem {
 
   @Override
   public void releaseUsing(ItemStack stack, Level level, LivingEntity user, int remaining) {
-    if (!level.isClientSide && user instanceof Player player) DomainAreaEffectCloud.stop(player);
+    if (!level.isClientSide && user instanceof Player player) DomainClouds.stop(player);
   }
 
   @Override

@@ -1,4 +1,4 @@
-# More Hard Dungeons 1.7.0
+# More Hard Dungeons 1.7.1
 
 Minecraft Java Edition 1.20.1 ／ Forge 47.2.0 ／ Java 17 ／ GeckoLib 4.7.4
 
@@ -6,8 +6,24 @@ Minecraft Java Edition 1.20.1 ／ Forge 47.2.0 ／ Java 17 ／ GeckoLib 4.7.4
 
 ワールドをバックアップし、旧版のMore Hard Dungeonsを外します。次の2つのJARをサーバーと参加者全員の `mods` に入れてください。GeckoLibの同一バージョンを導入済みなら重複させないでください。
 
-- `MoreHardDungeons-1.20.1-1.7.0.jar`
+- `MoreHardDungeons-1.20.1-1.7.1.jar`
 - `dependencies/geckolib-forge-1.20.1-4.7.4.jar`（配布元のJARをそのまま同梱。MITライセンスは同じフォルダに収録）
+
+## 1.7.1　領域展開の杖のエフェクトクラウド化
+
+領域展開の杖が展開するエンティティを、独自エンティティ（`more_hard_dungeons:domain_area_effect_cloud`）からバニラのエフェクトクラウド（`minecraft:area_effect_cloud`）へ変更しました。
+
+- 旧エンティティ `more_hard_dungeons:domain_area_effect_cloud` の登録は削除しました。旧版でもワールド非保存（`noSave`）だったためセーブ内に実体は残りませんが、1.7.0のワールドを初回読み込みする際にForgeから欠損レジストリの確認が出る場合があります。
+- 生成される `minecraft:area_effect_cloud` の `Effects` には実際の即時回復Vまたは即時負傷V（`Amplifier: 4b`）が入り、`Color` には杖のテーマ色（回復: `0xff3b7d`、負傷: `0x9917ff`）を設定します。展開中はコマンドで中身を確認できます。
+
+```mcfunction
+/data get entity @e[type=minecraft:area_effect_cloud,sort=nearest,limit=1]
+```
+
+- パーティクルはバニラ標準のポーション霧（`ParticleTypes.ENTITY_EFFECT`）を使用します。半径1〜7ではバニラと同等の生成数、半径8〜32では毎ティック最大180個に上限を設け、一部を外周沿いにも配置して境界を見やすくしています。
+- サーバーの異常終了などで持ち主不在のまま再読み込みされた領域クラウドは、次のティックで即座に消滅します。通常のバニラ雲やポーションの魔法杖の残留雲には干渉しません。
+- 右クリック長押しによる足元追従、高さ0.5ブロックの円盤判定、毎ティック発動・無敵時間の一時無視、負傷の使用者除外、ボス防御、CD 0.5秒、設定画面、剣用エンチャント、宝箱の出現率は1.7.0から変更していません。
+- クライアント側の追従同期とパーティクル上限制御のため通信プロトコルを更新しました。マルチプレイではサーバーと参加者の両方を1.7.1へ揃えてください。
 
 ## 1.7.0　領域展開の杖
 

@@ -132,6 +132,5 @@
   "item.more_hard_dungeons.domain_expansion_wand.config": "Shift + right-click to configure",
   "item.more_hard_dungeons.domain_expansion_wand.title": "Wand of Domain Expansion",
   "item.more_hard_dungeons.domain_expansion_wand.effect": "Effect",
-  "item.more_hard_dungeons.domain_expansion_wand.range": "Radius",
-  "entity.more_hard_dungeons.domain_area_effect_cloud": "Active domain"
+  "item.more_hard_dungeons.domain_expansion_wand.range": "Radius"
 }

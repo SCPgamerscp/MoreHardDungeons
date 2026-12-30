@@ -132,6 +132,5 @@
   "item.more_hard_dungeons.domain_expansion_wand.config": "Shift + 右クリック: 設定を開く",
   "item.more_hard_dungeons.domain_expansion_wand.title": "領域展開の杖",
   "item.more_hard_dungeons.domain_expansion_wand.effect": "領域の効果",
-  "item.more_hard_dungeons.domain_expansion_wand.range": "展開半径",
-  "entity.more_hard_dungeons.domain_area_effect_cloud": "展開された領域"
+  "item.more_hard_dungeons.domain_expansion_wand.range": "展開半径"
 }

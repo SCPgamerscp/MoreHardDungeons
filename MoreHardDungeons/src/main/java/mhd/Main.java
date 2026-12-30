@@ -164,19 +164,6 @@ public class Main {
 
   static final RegistryObject<Item> DOMAIN_WAND =
       ITEMS.register("domain_expansion_wand", DomainExpansionWandItem::new);
-  static final RegistryObject<EntityType<DomainAreaEffectCloud>> DOMAIN =
-      ENTITIES.register(
-          "domain_area_effect_cloud",
-          () ->
-              EntityType.Builder.<DomainAreaEffectCloud>of(
-                      DomainAreaEffectCloud::new, MobCategory.MISC)
-                  .sized(6f, .5f)
-                  .fireImmune()
-                  .noSave()
-                  .noSummon()
-                  .clientTrackingRange(12)
-                  .updateInterval(1)
-                  .build(ID + ":domain_area_effect_cloud"));
   static final RegistryObject<Item> WAND = ITEMS.register("potion_wand", PotionWandItem::new);
 
   public Main() {

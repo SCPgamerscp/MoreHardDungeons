@@ -3,8 +3,9 @@ package mhd;
 import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.*;
-import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.*;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
@@ -13,6 +14,7 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.item.enchantment.*;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.gametest.*;
+import net.minecraftforge.registries.ForgeRegistries;
 import software.bernie.geckolib.animatable.GeoItem;
 
 @GameTestHolder(Main.ID)
@@ -24,7 +26,7 @@ public class DomainTests {
     return p;
   }
 
-  static DomainAreaEffectCloud start(
+  static AreaEffectCloud start(
       GameTestHelper h, Player p, int mode, int radius, InteractionHand hand) {
     ItemStack stack = Rewards.GIFTS.get("domain_expansion_wand").get();
     DomainExpansionWandItem.configure(stack, radius, mode);
@@ -32,10 +34,13 @@ public class DomainTests {
     stack.use(h.getLevel(), p, hand);
     var list =
         h.getLevel()
-            .getEntitiesOfClass(
-                DomainAreaEffectCloud.class, p.getBoundingBox(), c -> c.getOwner() == p);
+            .getEntitiesOfClass(AreaEffectCloud.class, p.getBoundingBox(), c -> c.getOwner() == p);
     h.assertTrue(
-        p.isUsingItem() && list.size() == 1 && list.get(0).getRadius() == radius,
+        p.isUsingItem()
+            && list.size() == 1
+            && list.get(0).getClass() == AreaEffectCloud.class
+            && list.get(0).getType() == EntityType.AREA_EFFECT_CLOUD
+            && list.get(0).getRadius() == radius,
         "single channel radius " + radius + " count " + list.size());
     return list.get(0);
   }
@@ -49,6 +54,60 @@ public class DomainTests {
   }
 
   @GameTest(template = "test_cell")
+  public static void domainVanillaCloud(GameTestHelper h) {
+    var l = h.getLevel();
+    h.assertTrue(
+        !ForgeRegistries.ENTITY_TYPES.containsKey(Main.key("domain_area_effect_cloud")),
+        "legacy entity still registered");
+    var p = player(h, 230);
+    var bystander = dummy(h, EntityType.COW, p.position().add(1, 0, 0));
+    try {
+      for (int mode = 0; mode < 2; mode++) {
+        var c = start(h, p, mode, 6, InteractionHand.MAIN_HAND);
+        var saved = c.saveWithoutId(new CompoundTag());
+        var effects = saved.getList("Effects", Tag.TAG_COMPOUND);
+        h.assertTrue(effects.size() == 1, "effects count " + mode);
+        var inst = MobEffectInstance.load(effects.getCompound(0));
+        h.assertTrue(
+            inst != null
+                && inst.getEffect() == (mode == 1 ? MobEffects.HARM : MobEffects.HEAL)
+                && inst.getAmplifier() == 4
+                && c.getColor() == (mode == 1 ? DomainClouds.HARM_COLOR : DomainClouds.HEAL_COLOR)
+                && c.getDuration() == 20
+                && c.getWaitTime() == 0
+                && c.getRadiusPerTick() == 0f
+                && c.getPersistentData().hasUUID(DomainClouds.CASTER),
+            "vanilla cloud nbt " + mode);
+        p.releaseUsingItem();
+        h.assertTrue(c.isRemoved(), "release " + mode);
+        for (int i = 0; i < 10; i++) p.getCooldowns().tick();
+        // Restoring a saved domain cloud without an active channel must discard immediately.
+        var orphan = EntityType.AREA_EFFECT_CLOUD.create(l);
+        orphan.load(saved);
+        orphan.moveTo(p.position());
+        bystander.setHealth(500);
+        orphan.tick();
+        h.assertTrue(
+            orphan.isRemoved() && bystander.getHealth() == 500, "orphan cloud cleanup " + mode);
+      }
+      // Ordinary vanilla AreaEffectCloud must remain untouched by the domain tick mixin.
+      var plain = new AreaEffectCloud(l, bystander.getX(), bystander.getY(), bystander.getZ());
+      plain.setWaitTime(0);
+      plain.setDuration(100);
+      plain.setRadius(3f);
+      plain.addEffect(new MobEffectInstance(MobEffects.HEAL, 1, 2));
+      bystander.setHealth(500);
+      bystander.invulnerableTime = 0;
+      for (int i = 0; i < 5; i++) WandTests.advance(plain);
+      h.assertTrue(!plain.isRemoved() && bystander.getHealth() == 508, "plain cloud " + bystander.getHealth());
+      plain.discard();
+    } finally {
+      bystander.discard();
+    }
+    h.succeed();
+  }
+
+  @GameTest(template = "test_cell")
   public static void domainPulses(GameTestHelper h) {
     var p = player(h, 238);
     var pos = p.position();
@@ -59,7 +118,7 @@ public class DomainTests {
     var c = start(h, p, 0, 1, InteractionHand.OFF_HAND);
     p.setHealth(1);
     p.invulnerableTime = 15;
-    c.apply(p, false);
+    DomainClouds.apply(c, p, p, false);
     h.assertTrue(p.getHealth() == 20 && p.invulnerableTime == 15, "heal self");
     c.tick();
     c.tick();
@@ -83,7 +142,7 @@ public class DomainTests {
     h.assertTrue(!p.getCooldowns().isOnCooldown(item), "long cooldown");
     p.setPos(pos);
     c = start(h, p, 1, 1, InteractionHand.MAIN_HAND);
-    c.apply(p, true);
+    DomainClouds.apply(c, p, p, true);
     h.assertTrue(p.getHealth() == 20, "self harm");
     c.tick();
     c.tick();
@@ -112,16 +171,16 @@ public class DomainTests {
       m.invulnerableTime = 15;
     }
     alice.begin(HolyKnightAliceEntity.Action.VICTORY);
-    c.apply(king, true);
-    second.apply(king, false);
-    c.apply(alice, true);
-    c.apply(maria, true);
+    DomainClouds.apply(c, p, king, true);
+    DomainClouds.apply(second, other, king, false);
+    DomainClouds.apply(c, p, alice, true);
+    DomainClouds.apply(c, p, maria, true);
     h.assertTrue(king.getHealth() == 800, "king");
     h.assertTrue(Math.abs(alice.getHealth() - 799.04) < .01, "alice " + alice.getHealth());
     h.assertTrue(maria.getHealth() == 750, "maria " + maria.getHealth());
     maria.setHealth(290);
     maria.tryDrink();
-    c.apply(maria, true);
+    DomainClouds.apply(c, p, maria, true);
     h.assertTrue(maria.getHealth() == 290, "drink protection");
     p.releaseUsingItem();
     h.assertTrue(c.isRemoved() && !second.isRemoved(), "independent channels");
@@ -139,13 +198,13 @@ public class DomainTests {
     rival.setHealth(400);
     rival.invulnerableTime = 20;
     var c = start(h, p, 1, 32, InteractionHand.MAIN_HAND);
-    c.apply(rival, true);
+    DomainClouds.apply(c, p, rival, true);
     float first = rival.getHealth();
-    c.apply(rival, true);
+    DomainClouds.apply(c, p, rival, true);
     h.assertTrue(
         first < 400 && rival.getHealth() < first && rival.invulnerableTime == 20,
         "PvP " + first + " / " + rival.getHealth());
-    h.assertTrue(!DomainAreaEffectCloud.start(p, InteractionHand.MAIN_HAND), "duplicate channel");
+    h.assertTrue(!DomainClouds.start(p, InteractionHand.MAIN_HAND), "duplicate channel");
     var near = dummy(h, EntityType.COW, p.position().add(31.99, 0, 0));
     var far = dummy(h, EntityType.COW, p.position().add(32.01, 0, 0));
     c.tick();

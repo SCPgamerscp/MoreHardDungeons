@@ -1,3 +1,24 @@
+# More Hard Dungeons 1.7.1 動作確認
+
+Minecraft Java 1.20.1、Java 17、Forge 47.2.0、GeckoLib 4.7.4 を使用。開発用の Forge GameTest サーバー（`./gradlew -I ../integration.gradle runGameTestServer`）で必須76件がすべて合格しました。配布JAR（`MoreHardDungeons-1.20.1-1.7.1.jar`）は統合テスト用のソースを除いて `clean build` と `reobfJar` を実行し、SRG再難読化済みの `DomainClouds`・`DomainCloudTick`（`m_8119_`）・`mods.toml`・`SHA256SUMS.txt` を検査しました。
+
+## 領域展開の杖（バニラエフェクトクラウド化）
+
+| テスト | 確認結果 |
+|---|---|
+| domainVanillaCloud | 旧 `more_hard_dungeons:domain_area_effect_cloud` の未登録、回復・負傷の両モードでバニラ `AreaEffectCloud`（`EntityType.AREA_EFFECT_CLOUD`）が生成されること、`Effects`（増幅値4）・`Color`（`0xff3b7d` / `0x9917ff`）・`Duration`・`WaitTime`・`RadiusPerTick`・識別タグ、保存後に孤立復元したクラウドの即消滅、通常のバニラ `AreaEffectCloud` への非干渉を検証 |
+| domainConfig | 初期半径8・回復5、半径とモードの上下限、保存・読み直し、異なるIDからの設定拒否、金床で剣用エンチャント7種を検証 |
+| domainPulses | 半径1の円盤、追従、回復と負傷の連続適用、アンデッドへの反転、自分の回復と負傷の除外、持ち替え・解除、10ティックのクールダウンを検証 |
+| domainDefense | 2人の独立した領域、筋肉の王の無効化、アリスのパリィが止まる大技中の99％軽減、マリアの50上限と飲用中の無敵を検証 |
+| domainPlayers | 別の模擬プレイヤーへの連続ヒット、二重展開の拒否、半径32で31.99と32.01の境界、死亡時の消滅を検証 |
+| wandLoot | 固定シードで各256回。領域展開の杖は通常10種で932/2,560、豪華10種で1,291/2,560、バニラ12種で928/3,072。ポーションの魔法杖も同時に検査 |
+
+ヘッドレス環境のため、クライアント画面上でのポーション霧パーティクルの目視確認、`screenshots/DomainHeal.png`・`screenshots/DomainHarm.png` の再撮影、半径32での実クライアントFPS計測、および実際の複数クライアント間通信は未実施です。
+
+---
+
+以下は旧版の記録です。
+
 # More Hard Dungeons 1.7.0 動作確認
 
 Minecraft Java 1.20.1、Java 17、Forge 47.2.0、GeckoLib 4.7.4 を使用。開発用の Forge GameTest サーバーで必須75件がすべて合格しました。配布JARは統合テスト用のソースを除いて clean build と reobfJar を実行し、リソースとバージョンを検査しました。
@@ -15,10 +36,6 @@ Minecraft Java 1.20.1、Java 17、Forge 47.2.0、GeckoLib 4.7.4 を使用。開�
 開発用クライアントでは設定画面を直接開き、日本語の初期表示、モードボタン、スライダー、プレビューの色を確認しました。ゲーム内の描画結果は [回復5・半径8](screenshots/DomainHeal.png) と [負傷5・半径32](screenshots/DomainHarm.png) です。
 
 実際の複数クライアントでの通信、長時間の同時展開時のFPS、配布JARを使った通しプレイは未確認です。
-
----
-
-以下は旧版の記録です。
 
 # More Hard Dungeons 1.6.1 動作確認
 

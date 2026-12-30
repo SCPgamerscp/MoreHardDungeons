@@ -3,7 +3,7 @@ loaderVersion="[47,)"
 license="All Rights Reserved"
 [[mods]]
 modId="more_hard_dungeons"
-version="1.7.0"
+version="1.7.1"
 displayName="More Hard Dungeons"
 description='''Ten monster strongholds, reusable curse blocks and an overlevel anvil.'''
 [[dependencies.more_hard_dungeons]]
