@@ -1,0 +1,41 @@
+buildscript {
+    repositories {
+        maven { url 'https://maven.minecraftforge.net/' }
+        mavenCentral()
+    }
+    dependencies { classpath 'net.minecraftforge.gradle:ForgeGradle:6.0.36' }
+}
+apply plugin: 'net.minecraftforge.gradle'
+group = 'mhd'
+version = '1.20.1-1.6.1'
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            args '--mixin.config', 'mhd.mixins.json'
+            mods { more_hard_dungeons { source sourceSets.main } }
+        }
+        gameTestServer {}
+        client {
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', project.file('build/createSrgToMcp/output.srg').absolutePath
+        }
+        server { args '--nogui' }
+    }
+}
+dependencies { minecraft 'net.minecraftforge:forge:1.20.1-47.2.0' }
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs.add('-proc:none')
+}
+jar {
+    manifest.attributes('MixinConfigs':'mhd.mixins.json')
+    finalizedBy 'reobfJar'
+}
+
+repositories {
+    maven { url 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
+}
+dependencies { implementation fg.deobf('maven.modrinth:geckolib:DGATwRuj') }

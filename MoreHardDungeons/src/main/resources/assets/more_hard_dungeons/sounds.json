@@ -1,0 +1,156 @@
+{
+  "music.catacombs": {
+    "sounds": []
+  },
+  "music.pig": {
+    "sounds": []
+  },
+  "music.golem": {
+    "sounds": []
+  },
+  "music.warden": {
+    "sounds": []
+  },
+  "music.ice": {
+    "sounds": []
+  },
+  "music.castle": {
+    "sounds": []
+  },
+  "music.skytree": {
+    "sounds": []
+  },
+  "bgm_muscle_arena": {
+    "sounds": []
+  },
+  "bgm_muscle_king": {
+    "sounds": []
+  },
+  "muscle_reflect": {
+    "sounds": [
+      {
+        "name": "minecraft:block.anvil.land",
+        "type": "event"
+      }
+    ]
+  },
+  "muscle_roar": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.ravager.roar",
+        "type": "event"
+      }
+    ]
+  },
+  "muscle_sonic": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.warden.sonic_boom",
+        "type": "event"
+      }
+    ]
+  },
+  "muscle_drink": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.generic.drink",
+        "type": "event"
+      }
+    ]
+  },
+  "muscle_hit": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.attack.strong",
+        "type": "event"
+      }
+    ]
+  },
+  "muscle_teleport": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.enderman.teleport",
+        "type": "event"
+      }
+    ]
+  },
+  "bgm_silver_holy_castle": {
+    "sounds": []
+  },
+  "bgm_holy_knight_alice": {
+    "sounds": []
+  },
+  "holy_clash": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.attack.sweep",
+        "type": "event"
+      }
+    ]
+  },
+  "holy_parry": {
+    "sounds": [
+      {
+        "name": "minecraft:item.shield.block",
+        "type": "event"
+      }
+    ]
+  },
+  "holy_charge": {
+    "sounds": [
+      {
+        "name": "minecraft:block.beacon.activate",
+        "type": "event"
+      }
+    ]
+  },
+  "holy_beam": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.warden.sonic_boom",
+        "type": "event"
+      }
+    ]
+  },
+  "bgm_cathedral_of_mercy": {
+    "sounds": []
+  },
+  "bgm_nun_maria_phase1": {
+    "sounds": []
+  },
+  "bgm_nun_maria_phase2": {
+    "sounds": []
+  },
+  "holy_bell": {
+    "sounds": [
+      {
+        "name": "minecraft:block.bell.use",
+        "type": "event"
+      }
+    ]
+  },
+  "maria_summon": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.evoker.prepare_summon",
+        "type": "event"
+      }
+    ]
+  },
+  "maria_throw": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.witch.throw",
+        "type": "event"
+      }
+    ]
+  },
+  "maria_drink": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.witch.drink",
+        "type": "event"
+      }
+    ]
+  }
+}

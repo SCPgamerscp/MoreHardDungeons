@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "more_hard_dungeons:catacombs_curse",
+    "more_hard_dungeons:pig_curse",
+    "more_hard_dungeons:golem_curse",
+    "more_hard_dungeons:warden_curse",
+    "more_hard_dungeons:ice_curse",
+    "more_hard_dungeons:castle_curse",
+    "more_hard_dungeons:skytree_curse",
+    "more_hard_dungeons:muscle_summoner",
+    "more_hard_dungeons:holy_grail_altar",
+    "more_hard_dungeons:holy_bell"
+  ]
+}

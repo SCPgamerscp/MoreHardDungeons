@@ -1,0 +1,19 @@
+{
+  "type": "more_hard_dungeons:fortress",
+  "kind": "golem",
+  "biomes": [
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "minecraft:meadow",
+    "minecraft:grove",
+    "minecraft:stony_peaks",
+    "minecraft:jagged_peaks",
+    "minecraft:frozen_peaks",
+    "minecraft:windswept_hills",
+    "minecraft:windswept_gravelly_hills",
+    "minecraft:windswept_forest",
+    "minecraft:snowy_slopes"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {}
+}

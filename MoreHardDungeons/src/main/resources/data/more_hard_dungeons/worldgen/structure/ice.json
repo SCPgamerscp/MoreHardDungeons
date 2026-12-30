@@ -1,0 +1,10 @@
+{
+  "type": "more_hard_dungeons:fortress",
+  "kind": "ice",
+  "biomes": [
+    "minecraft:snowy_plains",
+    "minecraft:ice_spikes"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {}
+}

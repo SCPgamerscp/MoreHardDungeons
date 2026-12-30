@@ -1,0 +1,1 @@
+allprojects { afterEvaluate { project.sourceSets.main.java.srcDir('../integration') } }

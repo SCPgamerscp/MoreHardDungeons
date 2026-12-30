@@ -1,0 +1,26 @@
+{
+  "structures": [
+    {
+      "structure": "more_hard_dungeons:catacombs",
+      "weight": 1
+    },
+    {
+      "structure": "more_hard_dungeons:ice",
+      "weight": 5
+    },
+    {
+      "structure": "more_hard_dungeons:golem",
+      "weight": 5
+    },
+    {
+      "structure": "more_hard_dungeons:castle",
+      "weight": 5
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 40,
+    "separation": 32,
+    "salt": 760312
+  }
+}

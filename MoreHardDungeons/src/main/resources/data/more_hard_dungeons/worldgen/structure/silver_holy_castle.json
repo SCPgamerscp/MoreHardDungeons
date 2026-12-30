@@ -1,0 +1,9 @@
+{
+  "type": "more_hard_dungeons:fortress",
+  "kind": "silver_holy_castle",
+  "biomes": {
+    "type": "forge:any"
+  },
+  "step": "top_layer_modification",
+  "spawn_overrides": {}
+}

@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "more_hard_dungeons:silver_holy_castle",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 64,
+    "separation": 32,
+    "salt": 94533017
+  }
+}

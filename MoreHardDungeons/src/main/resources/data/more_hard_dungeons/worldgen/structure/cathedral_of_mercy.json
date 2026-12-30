@@ -1,0 +1,7 @@
+{
+  "type": "more_hard_dungeons:fortress",
+  "kind": "cathedral_of_mercy",
+  "biomes": "#more_hard_dungeons:cathedral_biomes",
+  "step": "top_layer_modification",
+  "spawn_overrides": {}
+}

@@ -1,0 +1,7 @@
+{
+  "type": "more_hard_dungeons:fortress",
+  "kind": "catacombs",
+  "biomes": "#minecraft:is_overworld",
+  "step": "surface_structures",
+  "spawn_overrides": {}
+}

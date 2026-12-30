@@ -1,0 +1,7 @@
+{
+  "type": "more_hard_dungeons:fortress",
+  "kind": "pig",
+  "biomes": "#minecraft:is_nether",
+  "step": "top_layer_modification",
+  "spawn_overrides": {}
+}

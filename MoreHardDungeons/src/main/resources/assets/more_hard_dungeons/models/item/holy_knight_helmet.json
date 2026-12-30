@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "more_hard_dungeons:item/holy_knight_helmet"
+  }
+}

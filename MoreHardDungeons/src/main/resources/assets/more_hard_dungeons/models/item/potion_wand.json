@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "more_hard_dungeons:item/potion_wand"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "more_hard_dungeons:wand_mode": 0.25
+      },
+      "model": "more_hard_dungeons:item/potion_wand1"
+    },
+    {
+      "predicate": {
+        "more_hard_dungeons:wand_mode": 0.5
+      },
+      "model": "more_hard_dungeons:item/potion_wand2"
+    },
+    {
+      "predicate": {
+        "more_hard_dungeons:wand_mode": 0.75
+      },
+      "model": "more_hard_dungeons:item/potion_wand3"
+    }
+  ]
+}

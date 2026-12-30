@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "more_hard_dungeons:item/potion_wand3"
+  }
+}

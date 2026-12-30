@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "more_hard_dungeons:pig",
+      "weight": 5
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 40,
+    "separation": 32,
+    "salt": 760314
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "more_hard_dungeons:skytree",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 39,
+    "separation": 31,
+    "salt": 8671432,
+    "exclusion_zone": {
+      "other_set": "more_hard_dungeons:surface",
+      "chunk_count": 5
+    }
+  }
+}

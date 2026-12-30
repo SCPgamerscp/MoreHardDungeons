@@ -1,0 +1,18 @@
+{
+  "type": "more_hard_dungeons:fortress",
+  "kind": "castle",
+  "biomes": [
+    "minecraft:forest",
+    "minecraft:birch_forest",
+    "minecraft:flower_forest",
+    "minecraft:dark_forest",
+    "minecraft:old_growth_birch_forest",
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "minecraft:windswept_hills",
+    "minecraft:windswept_forest",
+    "minecraft:meadow"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {}
+}

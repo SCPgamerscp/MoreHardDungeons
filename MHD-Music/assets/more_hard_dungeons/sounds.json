@@ -1,0 +1,114 @@
+{
+  "music.catacombs": {
+    "sounds": [
+      {
+        "name": "more_hard_dungeons:music/catacombs",
+        "stream": true
+      }
+    ]
+  },
+  "music.pig": {
+    "sounds": [
+      {
+        "name": "more_hard_dungeons:music/pig",
+        "stream": true
+      }
+    ]
+  },
+  "music.golem": {
+    "sounds": [
+      {
+        "name": "more_hard_dungeons:music/golem",
+        "stream": true
+      }
+    ]
+  },
+  "music.warden": {
+    "sounds": [
+      {
+        "name": "more_hard_dungeons:music/warden",
+        "stream": true
+      }
+    ]
+  },
+  "music.ice": {
+    "sounds": [
+      {
+        "name": "more_hard_dungeons:music/ice",
+        "stream": true
+      }
+    ]
+  },
+  "music.castle": {
+    "sounds": [
+      {
+        "name": "more_hard_dungeons:music/castle",
+        "stream": true
+      }
+    ]
+  },
+  "music.skytree": {
+    "sounds": [
+      {
+        "name": "more_hard_dungeons:music/skytree",
+        "stream": true
+      }
+    ]
+  },
+  "bgm_muscle_arena": {
+    "sounds": [
+      {
+        "name": "more_hard_dungeons:music/muscle_arena",
+        "stream": true
+      }
+    ]
+  },
+  "bgm_muscle_king": {
+    "sounds": [
+      {
+        "name": "more_hard_dungeons:music/muscle_king",
+        "stream": true
+      }
+    ]
+  },
+  "bgm_silver_holy_castle": {
+    "sounds": [
+      {
+        "name": "more_hard_dungeons:music/silver_holy_castle",
+        "stream": true
+      }
+    ]
+  },
+  "bgm_holy_knight_alice": {
+    "sounds": [
+      {
+        "name": "more_hard_dungeons:music/holy_knight_alice",
+        "stream": true
+      }
+    ]
+  },
+  "bgm_cathedral_of_mercy": {
+    "sounds": [
+      {
+        "name": "more_hard_dungeons:music/cathedral_of_mercy",
+        "stream": true
+      }
+    ]
+  },
+  "bgm_nun_maria_phase1": {
+    "sounds": [
+      {
+        "name": "more_hard_dungeons:music/nun_maria_phase1",
+        "stream": true
+      }
+    ]
+  },
+  "bgm_nun_maria_phase2": {
+    "sounds": [
+      {
+        "name": "more_hard_dungeons:music/nun_maria_phase2",
+        "stream": true
+      }
+    ]
+  }
+}

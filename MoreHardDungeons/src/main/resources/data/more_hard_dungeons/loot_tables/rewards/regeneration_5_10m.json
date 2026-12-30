@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:potion",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{display:{Name:'{\"translate\":\"item.more_hard_dungeons.regeneration_5_10m\",\"italic\":false}'},MHDReward:\"regeneration_5_10m\",CustomPotionColor:16533655,CustomPotionEffects:[{Id:10b,Amplifier:4b,Duration:12000,\"forge:id\":\"minecraft:regeneration\",ShowParticles:1b,ShowIcon:1b}]}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

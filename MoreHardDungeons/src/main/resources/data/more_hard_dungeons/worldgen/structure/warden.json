@@ -1,0 +1,7 @@
+{
+  "type": "more_hard_dungeons:fortress",
+  "kind": "warden",
+  "biomes": "#minecraft:is_overworld",
+  "step": "underground_structures",
+  "spawn_overrides": {}
+}
