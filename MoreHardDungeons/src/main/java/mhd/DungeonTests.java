@@ -401,6 +401,7 @@ public class DungeonTests {
           for (ItemStack s : items) {
             h.assertTrue(
                 s.is(Main.WAND.get())
+                    || s.is(Main.DOMAIN_WAND.get())
                     || (k == Kind.SILVER_HOLY_CASTLE && s.is(HolyGear.GRAIL.get()))
                     || net.minecraft.core.registries.BuiltInRegistries.ITEM
                         .getKey(s.getItem())

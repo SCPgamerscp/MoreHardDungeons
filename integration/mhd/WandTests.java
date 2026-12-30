@@ -337,17 +337,18 @@ public class WandTests {
     for (var id : ids) {
       var table = l.getServer().getLootData().getElement(LootDataType.TABLE, id);
       h.assertTrue(table != null, "table " + id);
-      int total = 0;
-      for (int seed = 1; seed <= 256; seed++) {
-        long n =
-            table.getRandomItems(params, seed).stream().filter(s -> s.is(Main.WAND.get())).count();
-        h.assertTrue(n <= 1, "duplicate " + id);
-        total += n;
+      for (var wand : List.of(Main.WAND.get(), Main.DOMAIN_WAND.get())) {
+        int total = 0;
+        for (int seed = 1; seed <= 256; seed++) {
+          long n = table.getRandomItems(params, seed).stream().filter(s -> s.is(wand)).count();
+          h.assertTrue(n <= 1, "duplicate " + id);
+          total += n;
+        }
+        System.out.println(wand + " loot " + id + " " + total + "/256");
+        double expected =
+            id.getNamespace().equals("minecraft") ? .3 : id.getPath().endsWith("_vault") ? .5 : .35;
+        h.assertTrue(Math.abs(total / 256.0 - expected) < .14, "loot " + id + " " + total);
       }
-      System.out.println("Wand loot " + id + " " + total + "/256");
-      double expected =
-          id.getNamespace().equals("minecraft") ? .3 : id.getPath().endsWith("_vault") ? .5 : .35;
-      h.assertTrue(Math.abs(total / 256.0 - expected) < .14, "loot " + id + " " + total);
     }
     h.succeed();
   }

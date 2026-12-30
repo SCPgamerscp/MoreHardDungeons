@@ -122,5 +122,16 @@
   "item.more_hard_dungeons.potion_wand.fire": "右クリック: 投擲（CD 0.5秒）",
   "item.more_hard_dungeons.potion_wand.cycle": "Shift + 右クリック: モード切替",
   "item.more_hard_dungeons.potion_wand.safe": "負傷モードは使用者への自爆なし",
-  "item.more_hard_dungeons.potion_wand.linger": "残留は5分間縮小なし"
+  "item.more_hard_dungeons.potion_wand.linger": "残留は5分間縮小なし",
+  "item.more_hard_dungeons.domain_expansion_wand": "領域展開の杖",
+  "item.more_hard_dungeons.domain_expansion_wand.mode": "モード: %s",
+  "item.more_hard_dungeons.domain_expansion_wand.heal": "回復5",
+  "item.more_hard_dungeons.domain_expansion_wand.harm": "負傷5",
+  "item.more_hard_dungeons.domain_expansion_wand.radius": "展開半径: %s ブロック",
+  "item.more_hard_dungeons.domain_expansion_wand.hold": "右クリック長押し: 足元に展開（離すと消滅 / CD 0.5秒）",
+  "item.more_hard_dungeons.domain_expansion_wand.config": "Shift + 右クリック: 設定を開く",
+  "item.more_hard_dungeons.domain_expansion_wand.title": "領域展開の杖",
+  "item.more_hard_dungeons.domain_expansion_wand.effect": "領域の効果",
+  "item.more_hard_dungeons.domain_expansion_wand.range": "展開半径",
+  "entity.more_hard_dungeons.domain_area_effect_cloud": "展開された領域"
 }

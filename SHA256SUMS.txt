@@ -1,2 +1,2 @@
-6ccb855450da10c89cd3c8c6ab11eb0b8a3253e75cb7effb5ff910444204d095  MoreHardDungeons-1.20.1-1.6.1.jar
+b55d938f77125bc12a7a2e1f845ba03b92ff6a95227d1b6291b8e6326bd27ebc  MoreHardDungeons-1.20.1-1.7.0.jar
 6ccdc4001520a098f0af16cebcabc2edde655a64ca39f7acd1e4c90e31bc5164  dependencies/geckolib-forge-1.20.1-4.7.4.jar

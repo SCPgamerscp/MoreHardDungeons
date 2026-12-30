@@ -162,9 +162,25 @@ public class Main {
       THROW = sfx("maria_throw"),
       DRINK = sfx("maria_drink");
 
+  static final RegistryObject<Item> DOMAIN_WAND =
+      ITEMS.register("domain_expansion_wand", DomainExpansionWandItem::new);
+  static final RegistryObject<EntityType<DomainAreaEffectCloud>> DOMAIN =
+      ENTITIES.register(
+          "domain_area_effect_cloud",
+          () ->
+              EntityType.Builder.<DomainAreaEffectCloud>of(
+                      DomainAreaEffectCloud::new, MobCategory.MISC)
+                  .sized(6f, .5f)
+                  .fireImmune()
+                  .noSave()
+                  .noSummon()
+                  .clientTrackingRange(12)
+                  .updateInterval(1)
+                  .build(ID + ":domain_area_effect_cloud"));
   static final RegistryObject<Item> WAND = ITEMS.register("potion_wand", PotionWandItem::new);
 
   public Main() {
+    Rewards.GIFTS.put("domain_expansion_wand", () -> new ItemStack(DOMAIN_WAND.get()));
     Rewards.GIFTS.put("potion_wand", () -> new ItemStack(WAND.get()));
     ITEMS.register("holy_bell", () -> new BlockItem(BELL.get(), new Item.Properties()));
     Rewards.GIFTS.put("holy_bell", () -> new ItemStack(BELL.get()));

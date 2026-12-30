@@ -22,11 +22,12 @@ abstract class WandModeDuringCooldown {
       ItemStack stack,
       InteractionHand hand,
       CallbackInfoReturnable<InteractionResult> ci) {
-    if (stack.getItem() instanceof PotionWandItem wand
+    if ((stack.getItem() instanceof PotionWandItem
+            || stack.getItem() instanceof mhd.DomainExpansionWandItem)
         && !p.isSpectator()
         && p.isShiftKeyDown()
         && p.getItemInHand(hand) == stack
-        && p.getCooldowns().isOnCooldown(wand))
-      ci.setReturnValue(wand.use(level, p, hand).getResult());
+        && p.getCooldowns().isOnCooldown(stack.getItem()))
+      ci.setReturnValue(stack.getItem().use(level, p, hand).getResult());
   }
 }

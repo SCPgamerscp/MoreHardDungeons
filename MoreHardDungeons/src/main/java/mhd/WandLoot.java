@@ -31,10 +31,10 @@ public final class WandLoot extends LootModifier {
   @Override
   protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> loot, LootContext ctx) {
     var id = ctx.getQueriedLootTableId();
-    if (id != null
-        && id.getNamespace().equals("minecraft")
-        && id.getPath().startsWith("chests/")
-        && ctx.getRandom().nextFloat() < .30f) loot.add(new ItemStack(Main.WAND.get()));
+    if (id != null && id.getNamespace().equals("minecraft") && id.getPath().startsWith("chests/")) {
+      if (ctx.getRandom().nextFloat() < .30f) loot.add(new ItemStack(Main.WAND.get()));
+      if (ctx.getRandom().nextFloat() < .30f) loot.add(new ItemStack(Main.DOMAIN_WAND.get()));
+    }
     return loot;
   }
 }

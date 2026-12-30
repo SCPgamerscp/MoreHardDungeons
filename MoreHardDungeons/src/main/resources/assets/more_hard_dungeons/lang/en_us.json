@@ -122,5 +122,16 @@
   "item.more_hard_dungeons.potion_wand.fire": "Right-click to fire (0.5s cooldown)",
   "item.more_hard_dungeons.potion_wand.cycle": "Shift + right-click to change mode",
   "item.more_hard_dungeons.potion_wand.safe": "Harming never hits the caster",
-  "item.more_hard_dungeons.potion_wand.linger": "Lingering clouds last 5 minutes without shrinking"
+  "item.more_hard_dungeons.potion_wand.linger": "Lingering clouds last 5 minutes without shrinking",
+  "item.more_hard_dungeons.domain_expansion_wand": "Wand of Domain Expansion",
+  "item.more_hard_dungeons.domain_expansion_wand.mode": "Mode: %s",
+  "item.more_hard_dungeons.domain_expansion_wand.heal": "Healing V",
+  "item.more_hard_dungeons.domain_expansion_wand.harm": "Harming V",
+  "item.more_hard_dungeons.domain_expansion_wand.radius": "Radius: %s blocks",
+  "item.more_hard_dungeons.domain_expansion_wand.hold": "Hold right-click to channel. Release to end (0.5s cooldown).",
+  "item.more_hard_dungeons.domain_expansion_wand.config": "Shift + right-click to configure",
+  "item.more_hard_dungeons.domain_expansion_wand.title": "Wand of Domain Expansion",
+  "item.more_hard_dungeons.domain_expansion_wand.effect": "Effect",
+  "item.more_hard_dungeons.domain_expansion_wand.range": "Radius",
+  "entity.more_hard_dungeons.domain_area_effect_cloud": "Active domain"
 }
